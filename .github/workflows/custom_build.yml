@@ -13,9 +13,11 @@ jobs:
       - name: Install PlatformIO
         run: pip install -U platformio
       - name: Build Tasmota
-        run: pio run -e tasmota32c6_matter_wled
+        run: pio run -e tasmota32c6
       - name: Upload Firmware
         uses: actions/upload-artifact@v4
         with:
           name: firmware-tasmota32c6
-          path: build_output/firmware/*
+          path: |
+            .pio/build/tasmota32c6/firmware.factory.bin
+            .pio/build/tasmota32c6/firmware.bin
